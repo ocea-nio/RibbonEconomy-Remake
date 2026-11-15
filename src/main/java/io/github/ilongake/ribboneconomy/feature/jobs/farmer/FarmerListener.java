@@ -13,19 +13,21 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.plugin.java.JavaPlugin;
 
 
 public class FarmerListener implements Listener {
+    private final JavaPlugin plugin;
     private final FarmerStation farmerStation;
-    private final CookingStationGUI farmingGUI;
     private final JobManager jobs;
+    private final FarmerCooking farmerCooking;
     private final int UNLOCK_LEVEL = 20;
 
-    public FarmerListener(FarmerStation farmerStation, CookingStationGUI farmingGUI, JobManager jobs) {
-
+    public FarmerListener(JavaPlugin plugin, FarmerStation farmerStation, JobManager jobs, FarmerCooking farmerCooking) {
+        this.plugin = plugin;
         this.farmerStation = farmerStation;
-        this.farmingGUI = farmingGUI;
         this.jobs = jobs;
+        this.farmerCooking = farmerCooking;
     }
 
     @EventHandler
@@ -45,14 +47,15 @@ public class FarmerListener implements Listener {
             return;
         }
         event.setCancelled(true);
-        player.openInventory(farmingGUI.getInventory());
+        Inventory cookingStation = new CookingStationGUI(plugin).getInventory();
+        player.openInventory(cookingStation);
     }
 
     @EventHandler
     public void onClick(InventoryClickEvent event){
         if (!(event.getWhoClicked() instanceof Player player)) return;
         Inventory inv = event.getInventory();
-        if (!(inv.getHolder() instanceof CookingStationGUI )) return;
+        if (!(inv.getHolder() instanceof CookingStationGUI cooking)) return;
         if (event.getRawSlot() >= inv.getSize()) {
             return;
         }
@@ -63,18 +66,18 @@ public class FarmerListener implements Listener {
         }
         switch (event.getRawSlot()){
             case 34 -> {
-
-            }
-            case 37 -> {
-
+                cooking.increaseBuffLevel();
             }
             case 40 -> {
-
+                farmerCooking.cooking(inv);
             }
             case 52 -> {
-
+                cooking.decreaseBuffLevel();
             }
-            default -> event.setCancelled(true);
+            default -> {
+                event.setCancelled(true);
+                Bukkit.getLogger().info(String.valueOf(event.getRawSlot()));
+            }
         }
     }
 }

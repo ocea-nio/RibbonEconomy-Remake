@@ -1,9 +1,10 @@
 package io.github.ilongake.ribboneconomy.feature.jobs;
 
 import io.github.ilongake.ribboneconomy.core.EconomyService;
-import io.github.ilongake.ribboneconomy.feature.jobs.farmer.CookingStationGUI;
+import io.github.ilongake.ribboneconomy.feature.jobs.farmer.FarmerCooking;
 import io.github.ilongake.ribboneconomy.feature.jobs.farmer.FarmerListener;
 import io.github.ilongake.ribboneconomy.feature.jobs.farmer.FarmerStation;
+import io.github.ilongake.ribboneconomy.feature.jobs.farmer.FoodRecipe;
 import io.github.ilongake.ribboneconomy.feature.jobs.rewards.RewardListener;
 import io.github.ilongake.ribboneconomy.feature.jobs.rewards.RewardManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -44,12 +45,13 @@ public class JobsFeature {
                 );
 
         //farmer
+        FoodRecipe foodRecipe = new FoodRecipe();
+        FarmerCooking farmerCooking = new FarmerCooking(foodRecipe);
         FarmerStation farmerStation = new FarmerStation();
-        CookingStationGUI cookingStationGUI = new CookingStationGUI(plugin);
         plugin.getServer()
                 .getPluginManager()
                 .registerEvents(
-                        new FarmerListener(farmerStation,cookingStationGUI,job),
+                        new FarmerListener(plugin,farmerStation,job,farmerCooking),
                         plugin
                 );
     }

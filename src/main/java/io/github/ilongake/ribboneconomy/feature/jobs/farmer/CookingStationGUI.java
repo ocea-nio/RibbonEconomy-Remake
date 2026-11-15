@@ -3,6 +3,7 @@ package io.github.ilongake.ribboneconomy.feature.jobs.farmer;
 import io.github.ilongake.ribboneconomy.core.PlayerHeadCreator;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;
@@ -17,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class CookingStationGUI implements InventoryHolder {
     private final Inventory inventory;
+    private  int BUFF_LEVEL = 1;
 
     public CookingStationGUI(JavaPlugin plugin) {
         this.inventory = plugin.getServer().createInventory(this, 54);
@@ -59,13 +61,13 @@ public class CookingStationGUI implements InventoryHolder {
         //outputItem
         ItemStack outputOverlay = new ItemStack(Material.STRUCTURE_VOID);
         ItemMeta outputOverlayMeta = outputOverlay.getItemMeta();
-        outputOverlayMeta.displayName(Component.text("完成品がありません").color(NamedTextColor.RED));
+        outputOverlayMeta.displayName(Component.text("完成品がありません").color(NamedTextColor.RED).decoration(TextDecoration.BOLD, true));
         outputOverlay.setItemMeta(outputOverlayMeta);
 
         //createSpecialFood
         ItemStack createButton = new ItemStack(Material.CRAFTER);
         ItemMeta createButtonMeta = createButton.getItemMeta();
-        createButtonMeta.displayName(MiniMessage.miniMessage().deserialize("<gradient:#F56F53:#F7836A>これで作る</gradient>"));
+        createButtonMeta.displayName(MiniMessage.miniMessage().deserialize("<gradient:#F56F53:#F7836A>これで作る</gradient>").decoration(TextDecoration.BOLD, true));
         createButton.setItemMeta(createButtonMeta);
 
         //setBuff
@@ -76,13 +78,13 @@ public class CookingStationGUI implements InventoryHolder {
 
         ItemStack arrowDawn = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta arrowDawnMeta = PlayerHeadCreator.createCustomHead(arrowDawn,"http://textures.minecraft.net/texture/55149dddaded20d244e0bb62a2d9fa0dc6c6a7862559328a94f77725f53c358");
-        arrowDawnMeta.displayName(Component.text("バフのレベルを下げる").color(NamedTextColor.GOLD));
-        arrowDawn.setItemMeta(arrowUpMeta);
+        arrowDawnMeta.displayName(Component.text("バフのレベルを下げる").color(NamedTextColor.GOLD).decoration(TextDecoration.BOLD, true));
+        arrowDawn.setItemMeta(arrowDawnMeta);
 
         ItemStack buffInfo = new ItemStack(Material.POTION);
         PotionMeta buffInfoMeta = (PotionMeta) buffInfo.getItemMeta();
         buffInfoMeta.setBasePotionType(PotionType.STRENGTH);
-        buffInfoMeta.displayName(Component.text("現在のバフのレベル").color(NamedTextColor.WHITE));
+        buffInfoMeta.displayName(Component.text("現在のバフのレベル").color(NamedTextColor.WHITE).decoration(TextDecoration.BOLD, true));
         buffInfo.setItemMeta(buffInfoMeta);
 
         int[] green_slot = {3,5};
@@ -124,5 +126,17 @@ public class CookingStationGUI implements InventoryHolder {
     @Override
     public @NotNull Inventory getInventory() {
         return this.inventory;
+    }
+
+    public int getBUFF_LEVEL(){
+        return BUFF_LEVEL;
+    }
+
+    public void increaseBuffLevel(){
+        BUFF_LEVEL++;
+    }
+
+    public void decreaseBuffLevel(){
+        BUFF_LEVEL--;
     }
 }
